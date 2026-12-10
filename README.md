@@ -96,6 +96,20 @@ with tags: `latest`, `YYYY.MM.DD`, and `obsidian-export-vX.Y.Z` (pinning the ups
 
 The binary version is pinned in the Dockerfile via the `OBSIDIAN_EXPORT_VERSION` build-arg. Bumping it is a one-line change. The CI verifies the sha256 of the downloaded tarball against the upstream `.sha256` file.
 
+## Reference documentation
+
+[`docs/reference.md`](docs/reference.md) is the reference for this repository:
+what the service is for, how it works, and where each element lives.
+
+Rules for contributors and agents:
+
+- Change the reference documentation before the code.
+- Declare a new element in the table of `docs/reference.md`.
+- Mark the code with a comment holding the word `docref`, a colon and the
+  identifier, next to the route or block it describes.
+- Run `python3 tools/docrefs.py sync`, then `python3 tools/docrefs.py check`,
+  before pushing.
+
 ## License
 
 MIT.

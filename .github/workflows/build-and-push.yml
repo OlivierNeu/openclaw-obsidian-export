@@ -3,9 +3,14 @@ name: Build and Push openclaw-obsidian-export
 on:
   push:
     branches: [main]
+    # A documentation-only change builds and publishes nothing; docs.yml runs
+    # the reference check instead. None of these paths is copied into the image.
     paths-ignore:
-      - 'README.md'
+      - '**/*.md'
+      - 'docs/**'
       - 'tests/**'
+      - 'docrefs.toml'
+      - 'tools/docrefs.py'
 
   # Weekly trigger to pick up obsidian-export upstream binary updates.
   # If you bump OBSIDIAN_EXPORT_VERSION in the Dockerfile, push to main

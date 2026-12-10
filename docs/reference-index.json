@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "repository": "openclaw-obsidian-export",
+  "elements": [
+    {
+      "id": "openclaw-obsidian-export#api.convert",
+      "title": "Note conversion to standard Markdown with metadata",
+      "document": "docs/reference.md",
+      "status": "implemented",
+      "locations": [
+        "app.py"
+      ],
+      "composed_of": []
+    },
+    {
+      "id": "openclaw-obsidian-export#api.convert-epub",
+      "title": "Electronic book conversion and navigation filter",
+      "document": "docs/reference.md",
+      "status": "implemented",
+      "locations": [
+        "app.py",
+        "epub_filter.lua"
+      ],
+      "composed_of": []
+    },
+    {
+      "id": "openclaw-obsidian-export#api.health",
+      "title": "Health check",
+      "document": "docs/reference.md",
+      "status": "implemented",
+      "locations": [
+        "app.py"
+      ],
+      "composed_of": []
+    },
+    {
+      "id": "openclaw-obsidian-export#api.pdf-stats",
+      "title": "PDF text and image statistics with a route recommendation",
+      "document": "docs/reference.md",
+      "status": "implemented",
+      "locations": [
+        "app.py"
+      ],
+      "composed_of": []
+    },
+    {
+      "id": "openclaw-obsidian-export#cache.persist-md",
+      "title": "Source extract cache: store, list, archive",
+      "document": "docs/reference.md",
+      "status": "implemented",
+      "locations": [
+        "app.py"
+      ],
+      "composed_of": []
+    },
+    {
+      "id": "openclaw-obsidian-export#image.binary-pin",
+      "title": "Image build with the pinned conversion program",
+      "document": "docs/reference.md",
+      "status": "implemented",
+      "locations": [
+        "Dockerfile"
+      ],
+      "composed_of": []
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 -- page-list of [N](#page_N) links). This filter removes those whole Divs at
 -- the AST level — including their content — while leaving `bodymatter`
 -- (the actual chapters) untouched.
+--
+-- docref: openclaw-obsidian-export#api.convert-epub
 
 local DROP = {
   cover = true,
