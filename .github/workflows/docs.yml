@@ -1,0 +1,39 @@
+name: Reference documentation check
+
+# Runs instead of the image build when a change touches only documentation.
+# app.py and epub_filter.lua carry markers, so they trigger the check too.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - 'docs/**'
+      - 'docrefs.toml'
+      - 'tools/docrefs.py'
+      - 'app.py'
+      - 'epub_filter.lua'
+
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - 'docs/**'
+      - 'docrefs.toml'
+      - 'tools/docrefs.py'
+      - 'app.py'
+      - 'epub_filter.lua'
+
+permissions:
+  contents: read
+
+jobs:
+  docrefs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check reference documentation against the code
+        run: python3 tools/docrefs.py check

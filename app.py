@@ -98,6 +98,7 @@ app = FastAPI(
 )
 
 
+# docref: openclaw-obsidian-export#api.health
 @app.get("/health")
 def health() -> dict[str, Any]:
     """Liveness probe. Returns 200 if the obsidian-export binary is reachable."""
@@ -115,6 +116,7 @@ def health() -> dict[str, Any]:
         raise HTTPException(status_code=503, detail=f"obsidian-export unavailable: {exc!s}") from exc
 
 
+# docref: openclaw-obsidian-export#api.convert
 @app.post("/convert")
 async def convert(
     file: UploadFile = File(...),
@@ -227,6 +229,7 @@ async def convert(
     )
 
 
+# docref: openclaw-obsidian-export#api.convert-epub
 @app.post("/convert-epub")
 async def convert_epub(
     file: UploadFile = File(...),
@@ -330,6 +333,7 @@ async def convert_epub(
     )
 
 
+# docref: openclaw-obsidian-export#api.pdf-stats
 @app.post("/pdf-stats")
 async def pdf_stats(file: UploadFile = File(...)) -> JSONResponse:
     """Cheap routing heuristic: is this PDF text-dominant or image-rich?
@@ -421,6 +425,7 @@ async def pdf_stats(file: UploadFile = File(...)) -> JSONResponse:
         )
 
 
+# docref: openclaw-obsidian-export#cache.persist-md
 @app.post("/persist-md")
 async def persist_md(payload: dict[str, Any]) -> JSONResponse:
     """Persist a converted markdown to the NAS verbatim cache.
@@ -507,6 +512,7 @@ def _safe_persist_name(name: str) -> str:
     return (base or "doc")[:MAX_PERSIST_NAME_LEN]
 
 
+# docref: openclaw-obsidian-export#cache.persist-md
 @app.get("/cache-list")
 def cache_list(owner: str) -> JSONResponse:
     """List the verbatim cache for an owner: every live (non-archived) .md
@@ -529,6 +535,7 @@ def cache_list(owner: str) -> JSONResponse:
     return JSONResponse({"owner": owner, "count": len(files), "files": files})
 
 
+# docref: openclaw-obsidian-export#cache.persist-md
 @app.post("/cache-archive")
 async def cache_archive(payload: dict[str, Any]) -> JSONResponse:
     """Move orphan cache files into <owner>/_archive/ (tombstone, not delete).

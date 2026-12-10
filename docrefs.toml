@@ -1,0 +1,9 @@
+# Reference documentation check. See docs/reference.md and tools/docrefs.py.
+repository = "openclaw-obsidian-export"
+doc_roots = ["docs"]
+index = "docs/reference-index.json"
+exclude = ["tests/fixtures", ".pytest_cache"]
+
+# The Dockerfile is linked by an anchor rather than a marker comment.
+[anchors]
+"openclaw-obsidian-export#image.binary-pin" = ["Dockerfile"]
